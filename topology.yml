@@ -1,0 +1,39 @@
+---
+name: mcte-opnsense-test
+
+hosts:
+  - name: opnsense
+    base_box:
+      image: OPNsense-Firewall
+      mgmt_user: root
+    flavor: mcte.webdashboard
+
+routers:
+  - name: edge
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+
+wan:
+  name: wan
+  cidr: 100.64.30.0/24
+
+networks:
+  - name: lan
+    cidr: 10.50.30.0/24
+
+net_mappings:
+  - host: opnsense
+    network: lan
+    ip: 10.50.30.10
+
+router_mappings:
+  - router: edge
+    network: lan
+    ip: 10.50.30.1
+
+groups:
+  - name: mcte-freebsd
+    nodes:
+      - opnsense
