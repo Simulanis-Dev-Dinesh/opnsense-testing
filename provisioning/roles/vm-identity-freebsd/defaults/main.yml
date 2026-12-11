@@ -5,4 +5,4 @@ mcte_arena_id: ""
 mcte_sandbox_id: ""
 mcte_exercise_id: ""
 mcte_vm_id: ""
-firewall_log_path: /var/log/filter/latest.log
+firewall_log_path: /var/log/filter/wazuh.log

@@ -79,7 +79,7 @@
     mcte_sandbox_id: "SANDBOX-OPNSENSE-001"
     mcte_exercise_id: "EXERCISE-TEST-001"
     mcte_vm_id: "{{ ansible_product_uuid | default(ansible_machine_id) | regex_replace('[^a-fA-F0-9]', '') | lower }}"
-    firewall_log_path: /var/log/filter/latest.log
+    firewall_log_path: /var/log/filter/wazuh.log
 
   roles:
     - wazuh-registration-freebsd

@@ -31,6 +31,30 @@
         } | to_nice_json
       }}
 
+- name: Install OPNsense filter log normalizer
+  ansible.builtin.copy:
+    dest: /usr/local/sbin/mcte-filterlog-wazuh
+    mode: "0755"
+    content: |
+      #!/bin/sh
+      # OPNsense filterlog is RFC5424. The Wazuh pf decoder accepts BSD syslog.
+      OUT=/var/log/filter/wazuh.log
+      touch "$OUT"
+      chmod 640 "$OUT"
+      tail -n 0 -F /var/log/filter/latest.log | while IFS= read -r line; do
+        payload=$(printf '%s\n' "$line" | sed -n 's/.*\] //p')
+        [ -n "$payload" ] || continue
+        printf '%s %s filterlog: %s\n' "$(date '+%b %e %T')" "$(hostname -s)" "$payload" >> "$OUT"
+      done
+
+- name: Keep the filter log normalizer running
+  ansible.builtin.shell: |
+    if ! kill -0 "$(cat /var/run/mcte-filterlog-wazuh.pid 2>/dev/null)" 2>/dev/null; then
+      /usr/local/sbin/mcte-filterlog-wazuh >/var/log/mcte-filterlog-wazuh.log 2>&1 &
+      echo $! > /var/run/mcte-filterlog-wazuh.pid
+    fi
+  changed_when: false
+
 - name: Collect firewall filter log
   ansible.builtin.blockinfile:
     path: /var/ossec/etc/ossec.conf
