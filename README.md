@@ -8,4 +8,5 @@ CyberCZ sandbox definition for **OPNsense-Firewall** (apache/mysql-testing patte
 - group: `freebsd`
 
 Wazuh manager IP and MCTE tags come from `provisioning/playbook.yml`.
+The agent also reads the firewall filter log at `/var/log/filter/latest.log`.
 Put image-specific behavior in `provisioning/roles/custom-configuration/tasks/custom.yml`.

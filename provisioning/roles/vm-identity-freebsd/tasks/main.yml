@@ -31,6 +31,19 @@
         } | to_nice_json
       }}
 
+- name: Collect firewall filter log
+  ansible.builtin.blockinfile:
+    path: /var/ossec/etc/ossec.conf
+    marker: "<!-- {mark} MCTE FIREWALL LOG -->"
+    insertbefore: '^</ossec_config>'
+    backup: true
+    block: |
+      <localfile>
+        <log_format>syslog</log_format>
+        <location>{{ firewall_log_path }}</location>
+      </localfile>
+  notify: Restart Wazuh for VM identity FreeBSD
+
 - name: Configure Wazuh identity labels
   ansible.builtin.blockinfile:
     path: /var/ossec/etc/ossec.conf
